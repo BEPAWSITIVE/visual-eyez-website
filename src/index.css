@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Visual Eyez Logo Color Palette — Edit here for global theme changes */
+  --ve-ink: #111827;          /* Deep charcoal from VISUAL EYEZ wordmark */
+  --ve-ink-muted: #475569;    /* Readable clinical body slate */
+  --ve-navy: #0f172a;         /* Authoritative dark surface for footer & contrast panels */
+  --ve-blue: #0095d9;         /* Primary Iris Cyan-Blue from Visual Eyez logo */
+  --ve-blue-dark: #0075ad;    /* High-contrast hover & active blue */
+  --ve-blue-soft: #eaf7fd;    /* Soft 8% tint from logo blue */
+  --ve-magenta: #dc1e83;      /* Left curve magenta from Visual Eyez logo */
+  --ve-orange: #f48221;       /* Upper lid orange from Visual Eyez logo */
+  --ve-green: #12a150;        /* Lower lid emerald green from Visual Eyez logo */
+  --ve-surface: #f7fbfd;      /* Crisp clinical off-white canvas */
+  --ve-border: #dbe9f1;       /* Subtle hairline divider */
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ve-ink: var(--ve-ink);
+  --color-ve-ink-muted: var(--ve-ink-muted);
+  --color-ve-navy: var(--ve-navy);
+  --color-ve-blue: var(--ve-blue);
+  --color-ve-blue-dark: var(--ve-blue-dark);
+  --color-ve-blue-soft: var(--ve-blue-soft);
+  --color-ve-magenta: var(--ve-magenta);
+  --color-ve-orange: var(--ve-orange);
+  --color-ve-green: var(--ve-green);
+  --color-ve-surface: var(--ve-surface);
+  --color-ve-border: var(--ve-border);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: var(--ve-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ve-logo-lining {
+  background: linear-gradient(
+    90deg,
+    var(--ve-magenta) 0%,
+    var(--ve-blue) 35%,
+    var(--ve-orange) 70%,
+    var(--ve-green) 100%
+  );
+}
+
+@keyframes kokonut-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.kokonut-shimmer-sweep {
+  animation: kokonut-shimmer 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kokonut-shimmer-sweep,
+  .motion-reduce-none {
+    animation: none !important;
+    transition: none !important;
+  }
+}

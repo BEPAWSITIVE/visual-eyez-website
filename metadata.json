@@ -1,0 +1,8 @@
+{
+  "name": "Remix Visual Eyez India",
+  "description": "Specialized vision therapy, neuro-optometric rehabilitation, low vision care, and myopia management led by Dr. Rajeev Prasad in Noida, Lajpat Nagar New Delhi, Jamshedpur, and Patna.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
