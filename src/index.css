@@ -1,21 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Official Visual Eyez Logo Color Palette — Edit here for global theme changes */
-  --ve-ink: #111827;          /* Deep charcoal from VISUAL EYEZ wordmark */
+  /* Official Visual Eyez Brand & Clinical Design Tokens */
+  --ve-ink: #0b2545;          /* Deep clinical navy-charcoal for headings & primary buttons */
   --ve-ink-muted: #475569;    /* Readable clinical body slate */
-  --ve-navy: #0f172a;         /* Authoritative dark surface for footer & contrast panels */
+  --ve-navy: #0b2545;         /* Primary deep navy blue */
+  --ve-navy-soft: #143661;    /* Hover & elevated navy surface */
   --ve-blue: #0095d9;         /* Primary Iris Cyan-Blue from Visual Eyez logo */
-  --ve-blue-dark: #0075ad;    /* High-contrast hover & active blue */
-  --ve-blue-soft: #eaf7fd;    /* Soft 8% tint from logo blue */
-  --ve-magenta: #dc1e83;      /* Left curve magenta from Visual Eyez logo */
-  --ve-orange: #f48221;       /* Upper lid orange from Visual Eyez logo */
-  --ve-green: #12a150;        /* Lower lid emerald green from Visual Eyez logo */
-  --ve-surface: #f7fbfd;      /* Crisp clinical off-white canvas */
-  --ve-border: #dbe9f1;       /* Subtle hairline divider */
+  --ve-blue-dark: #0075ad;    /* High-contrast active blue */
+  --ve-blue-soft: #ebf4fc;    /* Soft icy blue surface tint */
+  --ve-magenta: #dc1e83;      /* Logo curve magenta accent */
+  --ve-magenta-soft: #fdf0f7; /* Soft magenta tint */
+  --ve-orange: #f48221;       /* Logo upper lid orange accent */
+  --ve-orange-soft: #fff6ed; /* Soft orange tint */
+  --ve-green: #12a150;        /* Logo lower lid emerald green accent */
+  --ve-green-soft: #eefbf3;   /* Soft green tint */
+  --ve-surface: #f6f8fc;      /* Clean off-white / light clinical grey canvas */
+  --ve-ivory: #f8fafd;        /* Secondary subtle band tint */
+  --ve-border: #dce7f3;       /* Subtle cool hairline divider */
 }
 
 @theme {
+  --font-serif-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -23,13 +29,18 @@
   --color-ve-ink: var(--ve-ink);
   --color-ve-ink-muted: var(--ve-ink-muted);
   --color-ve-navy: var(--ve-navy);
+  --color-ve-navy-soft: var(--ve-navy-soft);
   --color-ve-blue: var(--ve-blue);
   --color-ve-blue-dark: var(--ve-blue-dark);
   --color-ve-blue-soft: var(--ve-blue-soft);
   --color-ve-magenta: var(--ve-magenta);
+  --color-ve-magenta-soft: var(--ve-magenta-soft);
   --color-ve-orange: var(--ve-orange);
+  --color-ve-orange-soft: var(--ve-orange-soft);
   --color-ve-green: var(--ve-green);
+  --color-ve-green-soft: var(--ve-green-soft);
   --color-ve-surface: var(--ve-surface);
+  --color-ve-ivory: var(--ve-ivory);
   --color-ve-border: var(--ve-border);
 }
 
@@ -37,17 +48,70 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #ffffff;
+    background-color: #f6f8fc;
     color: var(--ve-ink);
   }
 
-  h1, h2, h3, h4, .font-display {
+  body {
+    background-color: #f6f8fc;
+    background-image:
+      linear-gradient(rgba(246, 248, 252, 0.82), rgba(246, 248, 252, 0.82)),
+      url('./assets/images/visualeyez/optometry_pattern.jpg');
+    background-repeat: repeat, repeat;
+    background-size: auto, 480px auto;
+  }
+
+  h1, h2, h3, h4, .font-display, .font-editorial {
     font-family: var(--font-display);
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Global subtle optometry background texture across light sections (cards & photos remain crisp) */
+main > div > section:not([class*="bg-ve-navy"]):not([class*="bg-gradient-to-br"][class*="text-white"]) {
+  background-image:
+    linear-gradient(rgba(246, 248, 252, 0.82), rgba(246, 248, 252, 0.82)),
+    url('./assets/images/visualeyez/optometry_pattern.jpg');
+  background-repeat: repeat, repeat;
+  background-size: auto, 480px auto;
+}
+
+main > div > section.bg-white {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)),
+    url('./assets/images/visualeyez/optometry_pattern.jpg');
+}
+
+main > div > section[class*="from-white"],
+main > div > section[class*="from-[#f3f8fe]"] {
+  background-image:
+    linear-gradient(105deg, rgba(243, 248, 254, 0.80) 0%, rgba(247, 250, 254, 0.80) 52%, rgba(235, 244, 252, 0.78) 100%),
+    url('./assets/images/visualeyez/optometry_pattern.jpg');
+}
+
+html.easy-reading body,
+html.easy-reading main > div > section:not([class*="bg-ve-navy"]) {
+  background-image: none !important;
+}
+
+/* Easy Reading Mode (Aa toggle in navbar) */
+html.easy-reading {
+  font-size: 112.5%;
+}
+
+html.easy-reading body {
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+html.easy-reading *,
+html.easy-reading *::before,
+html.easy-reading *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
 }
 
 .ve-logo-lining {
@@ -58,6 +122,10 @@
     var(--ve-orange) 70%,
     var(--ve-green) 100%
   );
+}
+
+.ve-card-shadow {
+  box-shadow: 0 6px 24px -6px rgba(11, 37, 69, 0.07), 0 1px 3px rgba(11, 37, 69, 0.04);
 }
 
 @keyframes kokonut-shimmer {
@@ -73,11 +141,33 @@
   animation: kokonut-shimmer 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+@keyframes sim-wobble {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1.8px, -1px); }
+  50% { transform: translate(-1.5px, 1.2px); }
+  75% { transform: translate(1.2px, 0.8px); }
+}
+
+.sim-moving-words {
+  animation: sim-wobble 1.4s ease-in-out infinite;
+}
+
+@keyframes ve-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.ve-subtle-float {
+  animation: ve-float 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .kokonut-shimmer-sweep,
+  .sim-moving-words,
+  .ve-subtle-float,
   .motion-reduce-none {
     animation: none !important;
     transition: none !important;

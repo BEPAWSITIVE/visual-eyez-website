@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, ClipboardCheck } from 'lucide-react';
 import {
+  EXTRA_TREATMENT_HUBS,
+  IMAGES,
   PageRoute,
   TREATMENT_PROGRAMS,
   TreatmentProgram,
 } from '../data/visualEyezData';
 import {
-  FadeInView,
   ResilientImage,
   SegmentedTabs,
   ShimmerButton,
-  SpotlightCard,
 } from '../components/ui/kokonut/MotionPrimitives';
 
 interface TreatmentsPageProps {
@@ -22,7 +22,7 @@ interface TreatmentsPageProps {
 type CategoryFilter = 'all' | TreatmentProgram['category'];
 
 const FILTER_OPTIONS: { id: CategoryFilter; label: string }[] = [
-  { id: 'all', label: 'All Programs' },
+  { id: 'all', label: 'All Services' },
   { id: 'vision-therapy', label: 'Vision Therapy' },
   { id: 'neuro-rehab', label: 'Neuro-Rehab' },
   { id: 'low-vision', label: 'Low Vision' },
@@ -36,141 +36,160 @@ export function TreatmentsPage({
 }: TreatmentsPageProps) {
   const [filter, setFilter] = useState<CategoryFilter>('all');
 
+  const allPrograms = [...TREATMENT_PROGRAMS, ...Object.values(EXTRA_TREATMENT_HUBS)];
   const visiblePrograms =
-    filter === 'all'
-      ? TREATMENT_PROGRAMS
-      : TREATMENT_PROGRAMS.filter((p) => p.category === filter);
+    filter === 'all' ? allPrograms : allPrograms.filter((p) => p.category === filter);
 
   return (
-    <div>
-      {/* Page Header */}
-      <section className="border-b border-ve-border bg-gradient-to-b from-white to-ve-blue-soft/45">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-sm font-semibold text-ve-blue-dark">Clinical Programs &amp; Conditions</p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ve-ink text-balance">
-              Non-Surgical Vision Therapy, Neuro-Rehab &amp; Specialty Optics
-            </h1>
-            <p className="text-base sm:text-lg text-ve-ink-muted leading-relaxed">
-              Every program at Visual Eyez India starts with a comprehensive functional evaluation to address the root visual mechanism—whether binocular alignment, neuro-visual processing, retinal low vision, or progressive childhood myopia.
-            </p>
-          </div>
+    <div className="bg-ve-surface">
+      {/* Panel 3 Hero ("OUR SERVICES — Advanced Care for Every Vision Need") */}
+      <section className="border-b border-ve-border bg-gradient-to-r from-white via-[#f3f8fe] to-ve-blue-soft">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-xs font-bold uppercase tracking-widest text-ve-blue-dark">
+                Our Services
+              </p>
+              <h1
+                className="font-display font-extrabold tracking-tight text-ve-navy leading-[1.08]"
+                style={{ fontSize: 'clamp(2.1rem, 4vw, 3.4rem)' }}
+              >
+                Advanced Care for Every Vision Need
+              </h1>
+              <p className="text-base sm:text-lg text-ve-ink-muted max-w-xl leading-relaxed">
+                From vision therapy and neuro-optometric rehabilitation to Ortho-K myopia management and LVPEI-trained low vision optics, explore our specialized services.
+              </p>
+              <div className="pt-2">
+                <SegmentedTabs
+                  ariaLabel="Filter clinical services"
+                  options={FILTER_OPTIONS}
+                  value={filter}
+                  onChange={setFilter}
+                />
+              </div>
+            </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <SegmentedTabs
-              ariaLabel="Filter clinical programs"
-              options={FILTER_OPTIONS}
-              value={filter}
-              onChange={setFilter}
-            />
-            <button
-              type="button"
-              onClick={() => onNavigate('/symptom-check')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-ve-blue-dark hover:text-ve-ink cursor-pointer"
-            >
-              <ClipboardCheck className="h-4 w-4" />
-              <span>Unsure which program fits? Take Symptom Check</span>
-            </button>
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border border-ve-border bg-white ve-card-shadow">
+                <ResilientImage
+                  src={IMAGES.heroIris}
+                  alt="Advanced eye care services at Visual Eyez India"
+                  fallbackTitle="Visual Eyez Services"
+                  className="h-56 sm:h-64 w-full object-cover object-right"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Programs List */}
-      <section className="py-10 lg:py-14 bg-ve-surface">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-          {visiblePrograms.map((program, idx) => {
-            const isSports = program.id === 'strabismus-sports-syntonics';
-            return (
-              <FadeInView key={program.id} delayMs={idx * 40}>
-                <SpotlightCard className="p-6 sm:p-8">
-                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+      {/* Panel 3 — 3×2 Clean Service Card Grid */}
+      <section className="py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visiblePrograms.map((program) => {
+              const isSports =
+                program.id === 'strabismus-sports-syntonics' || program.id === 'sports-vision';
+              return (
+                <article
+                  key={program.id}
+                  className="group overflow-hidden rounded-2xl border border-ve-border bg-white ve-card-shadow flex flex-col justify-between hover:border-ve-blue transition-all"
+                >
+                  <div>
                     {program.image && (
-                      <div className="lg:col-span-4 overflow-hidden rounded-xl border border-ve-border bg-ve-surface aspect-[16/10]">
+                      <div
+                        onClick={() => onNavigate(program.slug)}
+                        className="aspect-[16/10] overflow-hidden bg-ve-surface border-b border-ve-border/60 cursor-pointer"
+                      >
                         <ResilientImage
                           src={program.image}
                           alt={program.imageAlt || program.title}
-                          fallbackTitle={program.title}
-                          className={`h-full w-full object-cover ${isSports ? 'scale-[1.25]' : ''}`}
+                          fallbackTitle={program.shortTitle}
+                          className={`h-full w-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ${
+                            isSports ? 'scale-[1.2]' : ''
+                          }`}
                         />
                       </div>
                     )}
 
-                    <div className={`${program.image ? 'lg:col-span-8' : 'lg:col-span-12'} space-y-4`}>
-                      <div className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-                          <span className="font-semibold text-ve-blue-dark">{program.index}.</span>
-                          <span>{program.categoryLabel}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{program.duration}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{program.audience}</span>
-                        </div>
-                        <h2 className="font-display text-2xl sm:text-3xl font-bold text-ve-ink">
-                          {program.title}
-                        </h2>
-                        <p className="text-sm sm:text-base text-ve-ink-muted leading-relaxed">
-                          {program.summary}
-                        </p>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 border-y border-ve-border/60 py-4">
-                        <div className="space-y-2">
-                          <h3 className="text-xs font-semibold text-ve-magenta">
-                            Key Symptoms Addressed
-                          </h3>
-                          <ul className="space-y-1.5 text-sm text-slate-700">
-                            {program.symptoms.map((sym) => (
-                              <li key={sym} className="flex items-start gap-2">
-                                <span aria-hidden="true" className="text-ve-orange font-bold">·</span>
-                                <span>{sym}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="space-y-2">
-                          <h3 className="text-xs font-semibold text-ve-blue-dark">
-                            Clinical Protocols &amp; Devices
-                          </h3>
-                          <ul className="space-y-1.5 text-sm text-slate-700">
-                            {program.protocols.map((proto) => (
-                              <li key={proto} className="flex items-start gap-2">
-                                <CheckCircle2 className="h-4 w-4 text-ve-green mt-0.5 shrink-0" />
-                                <span>{proto}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p className="text-sm text-slate-700">
-                          <span className="font-semibold text-ve-ink">Goal: </span>
-                          {program.outcomeHighlight}
-                        </p>
-                        <div className="flex flex-wrap items-center gap-3 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => onSelectProgram(program)}
-                            className="rounded-lg border border-ve-border px-4 py-2 text-sm font-semibold text-ve-ink hover:bg-ve-blue-soft cursor-pointer"
-                          >
-                            Clinical Details
-                          </button>
-                          <ShimmerButton
-                            variant="secondary"
-                            onClick={() => onBookProgram(program.title)}
-                          >
-                            <span>Book Evaluation</span>
-                            <ArrowRight className="h-4 w-4" />
-                          </ShimmerButton>
-                        </div>
-                      </div>
+                    <div className="p-5 space-y-2.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-ve-blue-dark">
+                        {program.categoryLabel} · {program.duration}
+                      </p>
+                      <h2
+                        onClick={() => onNavigate(program.slug)}
+                        className="font-display text-lg font-bold text-ve-navy group-hover:text-ve-blue-dark cursor-pointer"
+                      >
+                        {program.shortTitle}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-ve-ink-muted leading-relaxed line-clamp-3">
+                        {program.subtitle}. {program.summary}
+                      </p>
+                      <ul className="space-y-1 pt-1 text-xs text-slate-600">
+                        {program.protocols.slice(0, 2).map((proto) => (
+                          <li key={proto} className="flex items-start gap-1.5">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-ve-green mt-0.5 shrink-0" />
+                            <span>{proto}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                </SpotlightCard>
-              </FadeInView>
-            );
-          })}
+
+                  <div className="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-ve-border/50">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(program.slug)}
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-ve-navy hover:text-ve-blue-dark cursor-pointer"
+                    >
+                      <span>Learn More →</span>
+                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onSelectProgram(program)}
+                        className="text-xs font-semibold text-slate-500 hover:text-ve-navy cursor-pointer"
+                      >
+                        Quick Info
+                      </button>
+                      <ShimmerButton
+                        variant="primary"
+                        onClick={() => onBookProgram(program.title)}
+                        className="rounded-full px-3.5 py-1.5 text-xs"
+                      >
+                        Book
+                      </ShimmerButton>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Panel 3 Bottom Dark Navy Quiz CTA */}
+          <div className="rounded-2xl bg-ve-navy text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ve-card-shadow">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sky-300">
+                <ClipboardCheck className="h-5 w-5" />
+              </span>
+              <div className="space-y-0.5">
+                <h2 className="font-display text-lg sm:text-xl font-bold">
+                  Not sure which service is right for you?
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-300">
+                  Take our quick self-assessment quiz to find your ideal Visual Eyez care path.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/symptom-check')}
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-bold text-ve-navy hover:bg-ve-blue-soft cursor-pointer"
+            >
+              <span>Take Quiz</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       </section>
     </div>
