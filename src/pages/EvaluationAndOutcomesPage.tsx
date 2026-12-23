@@ -15,6 +15,7 @@ import {
   ShimmerButton,
   SmoothAccordion,
 } from '../components/ui/kokonut/MotionPrimitives';
+import { VisualEyezGuideBooklet } from '../components/VisualEyezCreativeShowcases';
 
 interface EvaluationAndOutcomesPageProps {
   route: '/evaluation' | '/symptoms' | '/clinical-outcomes' | '/vision-therapy-cost';
@@ -360,6 +361,12 @@ export function EvaluationAndOutcomesPage({
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-12 bg-ve-surface border-t border-ve-border">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <VisualEyezGuideBooklet onNavigate={onNavigate} />
         </div>
       </section>
     </div>

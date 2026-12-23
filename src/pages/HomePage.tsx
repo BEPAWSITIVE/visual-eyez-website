@@ -36,6 +36,7 @@ import {
   ShimmerButton,
   SmoothAccordion,
 } from '../components/ui/kokonut/MotionPrimitives';
+import { VisualEyezProgramDeck } from '../components/VisualEyezCreativeShowcases';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -271,6 +272,16 @@ export function HomePage({
               </button>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 4B. Interactive Program Throw Deck (Kokonut UI CardStack) */}
+      <section className="py-12 bg-ve-surface border-b border-ve-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <VisualEyezProgramDeck
+            onNavigate={onNavigate}
+            onBookProgram={(programTitle) => onOpenCallback(programTitle)}
+          />
         </div>
       </section>
 

@@ -8,6 +8,7 @@ import {
 } from '../components/ClinicalInteractiveTools';
 import { ReadingSimulator } from '../components/HomeInteractiveTools';
 import { ShimmerButton } from '../components/ui/kokonut/MotionPrimitives';
+import { VisualEyezGuideBooklet } from '../components/VisualEyezCreativeShowcases';
 
 interface UnderstandYourVisionPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -402,6 +403,13 @@ export function UnderstandYourVisionPage({
               </div>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Illustrated Interactive Guidebook (Kokonut UI PageFlip) */}
+      <section className="py-12 border-t border-ve-border bg-ve-surface">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <VisualEyezGuideBooklet onNavigate={onNavigate} />
         </div>
       </section>
     </div>
